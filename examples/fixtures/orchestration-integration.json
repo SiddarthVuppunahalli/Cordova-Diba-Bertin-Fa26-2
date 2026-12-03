@@ -1,0 +1,44 @@
+{
+  "contract_version": "0.1",
+  "mode": "integration",
+  "database": "../../.agent-local/orchestration/integration/routing.sqlite",
+  "principals": [{
+    "subject_id": "integration-caller",
+    "repositories": ["repository-demo"],
+    "permissions": ["routing:submit", "routing:read", "delivery:read", "delivery:retry"],
+    "token_env": "INSYNC_INTEGRATION_API_TOKEN"
+  }],
+  "upstreams": {
+    "shared_context": {
+      "endpoint_template": "https://shared-context.example/v1/repositories/{repository_id}/claims/{claim_id}/analysis-reference",
+      "token_env": "INSYNC_SHARED_CONTEXT_TOKEN",
+      "timeout_seconds": 5,
+      "allow_insecure_loopback": false
+    },
+    "policy": {
+      "endpoint_template": "https://repository-policy.example/v1/repositories/{repository_id}/notification-policy",
+      "token_env": "INSYNC_POLICY_TOKEN",
+      "timeout_seconds": 5,
+      "allow_insecure_loopback": false
+    },
+    "membership": {
+      "endpoint_template": "https://registration.example/v1/repositories/{repository_id}/workspaces/{workspace_id}/membership",
+      "token_env": "INSYNC_MEMBERSHIP_TOKEN",
+      "timeout_seconds": 5,
+      "allow_insecure_loopback": false
+    }
+  },
+  "notification": {
+    "type": "http",
+    "endpoint": "https://notification.example/v1/accept",
+    "token_env": "INSYNC_NOTIFICATION_TOKEN",
+    "timeout_seconds": 5,
+    "allow_insecure_loopback": false
+  },
+  "delivery_policy": {
+    "max_attempts": 5,
+    "base_delay_seconds": 5,
+    "max_delay_seconds": 300,
+    "lease_seconds": 60
+  }
+}

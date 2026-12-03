@@ -1,0 +1,21 @@
+{
+  "contract_version": "0.1",
+  "claims": [{
+    "contract_version": "0.1",
+    "repository_id": "repository-demo",
+    "claim_id": "claim-demo-1",
+    "workspace_id": "workspace-producer",
+    "manifest_id": "manifest-demo-1",
+    "decision_id": "verification-demo-1",
+    "verification_level": "local",
+    "evidence_ids": ["evidence-demo-1"]
+  }],
+  "policies": [{
+    "contract_version": "0.1",
+    "policy_id": "policy-demo",
+    "revision": "revision-1",
+    "repository_id": "repository-demo",
+    "alert_threshold": 70
+  }],
+  "memberships": [{"repository_id": "repository-demo", "workspace_id": "workspace-consumer"}]
+}

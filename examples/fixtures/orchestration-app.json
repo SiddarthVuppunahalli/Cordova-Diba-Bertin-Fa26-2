@@ -1,0 +1,22 @@
+{
+  "contract_version": "0.1",
+  "mode": "development",
+  "database": "../../.agent-local/orchestration/runtime/routing.sqlite",
+  "upstream_fixture": "upstream-context.json",
+  "principals": [{
+    "subject_id": "developer-demo",
+    "repositories": ["repository-demo"],
+    "permissions": ["routing:submit", "routing:read", "delivery:read", "delivery:retry"],
+    "token_env": "INSYNC_DEV_API_TOKEN"
+  }],
+  "notification": {
+    "type": "test_inbox",
+    "database": "../../.agent-local/orchestration/runtime/notification-test-inbox.sqlite"
+  },
+  "delivery_policy": {
+    "max_attempts": 5,
+    "base_delay_seconds": 5,
+    "max_delay_seconds": 300,
+    "lease_seconds": 60
+  }
+}

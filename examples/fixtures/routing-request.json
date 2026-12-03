@@ -1,0 +1,23 @@
+{
+  "contract_version": "0.1",
+  "finding": {
+    "contract_version": "0.1",
+    "finding_id": "finding-demo-1",
+    "idempotency_key": "analysis-finding-demo-1",
+    "repository_id": "repository-demo",
+    "claim_ids": ["claim-demo-1"],
+    "affected_workspace_ids": ["workspace-consumer"],
+    "evidence": [{"claim_id": "claim-demo-1", "evidence_id": "evidence-demo-1"}],
+    "summary": "A reported response contract change may affect this workspace's client.",
+    "next_step": "Review the linked finding with the contract owner before integrating."
+  },
+  "risk_assessment": {
+    "contract_version": "0.1",
+    "risk_assessment_id": "risk-demo-1",
+    "idempotency_key": "analysis-risk-demo-1",
+    "repository_id": "repository-demo",
+    "finding_id": "finding-demo-1",
+    "score": 75,
+    "evidence": [{"claim_id": "claim-demo-1", "evidence_id": "evidence-demo-1"}]
+  }
+}
