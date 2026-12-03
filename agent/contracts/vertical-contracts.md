@@ -36,5 +36,6 @@ This document identifies what crosses each final system boundary. Detailed field
 - `orchestration-delivery.md` (provisional 0.1; durable outbox and consumer receipt)
 - `orchestration-application.md` (provisional v1; authenticated API and runtime adapters)
 - `orchestration-upstreams.md` (provisional 0.1; configured authenticated lookup adapters)
+- `orchestration-dashboard.md` (explicit local demo UI; never production controls)
 
 Contracts for findings, alerts, outcomes, and adaptation proposals should be added to this directory when their owning verticals agree on the boundary.

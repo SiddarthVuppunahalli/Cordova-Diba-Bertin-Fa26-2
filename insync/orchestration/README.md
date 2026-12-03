@@ -123,6 +123,9 @@ their configured lease in a real adapter; receiver dedupe remains mandatory.
 
 ## Integration work still required
 
+For an interactive local walkthrough, see [the dashboard guide](DASHBOARD.md).
+It uses the existing HTTP adapters with explicitly simulated upstream services.
+
 1. Agree the provisional DTOs with Conflict Analysis, Shared Context, and
    Notification owners, then version any changes.
 2. Agree the proposed upstream endpoints and connect the authenticated HTTP ports

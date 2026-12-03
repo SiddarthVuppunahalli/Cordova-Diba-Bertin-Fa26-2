@@ -192,3 +192,28 @@ explicit integration mode may opt into loopback HTTP; production requires TLS.
 Development fixture composition remains available with its explicit opt-in.
 Credentials are supplied separately through environment variables. Assumptions
 and owner responsibilities are in `contracts/orchestration-upstreams.md`.
+
+### DEC-018 - Inspectable local Orchestration dashboard
+
+**Status:** PROVISIONAL
+**Date:** 2026-12-03
+
+Add a developer-facing browser dashboard only to an explicit loopback demo
+composition. It uses the existing authenticated routing/delivery/operator APIs
+and real HTTP adapters, with clearly labeled local contract stubs supplying
+fabricated repository facts. It does not implement another product vertical.
+
+Controls may change only the demo's upstream fixture availability, membership,
+notification availability, and threshold, and may request one real worker poll.
+They never change developer code, claim admission, or production configuration.
+The normal production/integration application factory does not register these
+routes. A dedicated launcher opts into them and validates loopback host/origin.
+
+The local launcher generates ephemeral credentials without printing or putting
+them in URLs/storage. A same-origin, custom-header-protected demo bootstrap
+supplies only the demo API credential to JavaScript memory. Upstream credentials
+remain server-side. UI state comes from durable backend records; consumer
+acceptance is explicitly distinguished from human acknowledgement.
+
+Static HTML/CSS/JavaScript avoid an additional frontend toolchain. Assumptions
+and demo boundaries are documented in `contracts/orchestration-dashboard.md`.
