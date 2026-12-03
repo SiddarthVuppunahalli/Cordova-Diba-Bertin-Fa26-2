@@ -1,3 +1,7 @@
 .DS_Store
 archive/
 .agent-local/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
