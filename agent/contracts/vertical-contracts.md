@@ -32,5 +32,9 @@ This document identifies what crosses each final system boundary. Detailed field
 
 - `change-manifest.md`
 - `evidence-and-verification.md`
+- `orchestration-routing.md` (provisional 0.1; independently runnable routing core)
+- `orchestration-delivery.md` (provisional 0.1; durable outbox and consumer receipt)
+- `orchestration-application.md` (provisional v1; authenticated API and runtime adapters)
+- `orchestration-upstreams.md` (provisional 0.1; configured authenticated lookup adapters)
 
 Contracts for findings, alerts, outcomes, and adaptation proposals should be added to this directory when their owning verticals agree on the boundary.

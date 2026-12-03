@@ -109,3 +109,86 @@ Identifier ownership follows artifact ownership: Workspace owns manifest and evi
 Verification produces an immutable evidence-backed `AdmittedClaim`. A separate Shared Context logical component stores admitted claims and owns their changing post-admission lifecycle, repository-scoped access, and context-query behavior. It updates lifecycle only from authorized, evidence-backed events or deterministic policy; it does not infer repository facts with an AI model.
 
 For initial development, Shared Context is a deterministic module behind a public port and may be represented by an explicit stub while another vertical is proved. Whether it later remains an in-process module, becomes a separately deployed service, or gains any narrowly scoped agent capability remains a team decision.
+
+### DEC-014 - Provisional Orchestration routing boundary
+
+**Status:** PROVISIONAL
+**Date:** 2026-12-02
+
+Implement an independently testable Orchestration routing core against a narrowly versioned draft boundary. Conflict Analysis supplies a finding and risk assessment; Orchestration resolves eligible admitted-claim references, repository policy, and recipient membership through public ports before creating targeted alerts. It does not verify repository facts, calculate risk, manage claim lifecycle, or deliver notifications.
+
+The user authorized reversible assumptions on this branch. The new `contracts/orchestration-routing.md` explicitly records those assumptions and their replacement points; it is not a team-approved freeze of upstream contracts. In particular, the initial integer risk scale, workspace-level recipients, and resubmission semantics are provisional. Existing accepted privacy, evidence-gate, ownership, and reliability rules still apply.
+
+In-memory composition proves routing behavior only. It does not acknowledge durable receipt, deliver alerts, or satisfy integrated outbox/inbox reliability. Persistence and delivery must be implemented through ports before an integrated durable handoff can be claimed.
+
+### DEC-015 - Local durable Orchestration adapter and leased alert handoff
+
+**Status:** PROVISIONAL
+**Date:** 2026-12-03
+
+Use standard-library SQLite as a local durable Orchestration adapter. Commit the
+submission key, immutable routing decision, and alert outbox in one local
+transaction before returning. This is a local implementation option, not a
+replacement for the provisional PostgreSQL integration default or a final
+deployment-topology decision.
+
+Notification handoff uses at-least-once delivery, stable alert identifiers, bounded
+exponential retries, and expiring fenced leases. Only a matching durable consumer
+receipt marks an outbox item accepted. Consumer acceptance is distinct from
+channel delivery and human acknowledgement. Retry exhaustion remains visible;
+an explicit operator retry is audited. Recipient membership is rechecked before
+each attempt. Revoked access blocks delivery rather than forwarding old alerts.
+
+The initial receiver is an unmistakable durable test inbox, not a production
+Notification implementation. Its acceptance proves handoff mechanics only.
+Retry defaults, SQLite locality, and receipt semantics are documented as
+replaceable assumptions in `contracts/orchestration-delivery.md`.
+
+### DEC-016 - Authenticated Orchestration application and transport adapters
+
+**Status:** PROVISIONAL
+**Date:** 2026-12-03
+
+Add a FastAPI application and explicit CLI composition outside the routing core.
+Repository-scoped bearer credentials grant separate submission, read, and operator
+permissions. Environment-backed service credentials are the initial bootstrap
+adapter; identity-provider integration remains replaceable through an auth port.
+Secrets never appear in committed configuration, request bodies, audit responses,
+or application logs. The initial server binds to loopback.
+
+Record the authenticated caller on durable API receipts and operator retries.
+Operator retry commands require stable request keys so a repeated HTTP request
+cannot grant additional retry budget twice. Migrate the local SQLite schema
+transactionally while preserving previous decisions, alerts, and attempts.
+
+Provide a configured HTTP Notification transport that requires TLS, disables
+redirects, bounds requests/responses, and validates durable receipt correlation.
+Plain HTTP is allowed only for explicitly enabled loopback development/testing.
+No live external service is selected by default. Development composition must
+explicitly opt into test adapters and advertise that mode. Production application
+composition rejects test adapters and non-durable storage. Runtime contracts and
+assumptions are in `contracts/orchestration-application.md`.
+
+### DEC-017 - Explicit upstream HTTP adapters and integration composition
+
+**Status:** PROVISIONAL
+**Date:** 2026-12-03
+
+Implement the existing Shared Context, policy, and membership ports with
+authenticated HTTP GET adapters. Each configured endpoint template declares its
+repository and artifact/workspace path parameters. No service location is
+inferred and no neighboring vertical is implemented. Endpoint shapes are
+provisional integration proposals, not assertions that those services exist.
+
+Only an exact supported DTO with matching repository/artifact identity is usable.
+404 means unavailable/unknown, not membership denial. Authentication failures,
+network failures, and upstream errors fail closed; malformed or mismatched
+responses are explicit contract failures. Membership is never cached across
+delivery attempts.
+
+Integration and production runtime configurations require all three upstream HTTP
+adapters and HTTP Notification, and forbid fixture fields/test adapters. Only
+explicit integration mode may opt into loopback HTTP; production requires TLS.
+Development fixture composition remains available with its explicit opt-in.
+Credentials are supplied separately through environment variables. Assumptions
+and owner responsibilities are in `contracts/orchestration-upstreams.md`.
