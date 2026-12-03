@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InSync · Orchestration workspace</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23147770'/%3E%3Cpath d='M11 12h18v5H16v6h13v5H11z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/dashboard/assets/dashboard.css">
+  <script defer src="/dashboard/assets/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <aside class="sidebar">
+    <a class="brand" href="#workspace" aria-label="InSync home"><span class="brand-mark">i<span></span></span>InSync</a>
+    <div class="sidebar-label">COORDINATION CONSOLE</div>
+    <nav aria-label="Workspace sections">
+      <a class="nav-link active" href="#workspace"><span aria-hidden="true">◫</span> Overview</a>
+      <a class="nav-link" href="#queue"><span aria-hidden="true">▤</span> Alert queue <span id="nav-queued" class="nav-count">0</span></a>
+      <a class="nav-link" href="#evidence"><span aria-hidden="true">◇</span> Evidence &amp; audit</a>
+    </nav>
+    <div class="sidebar-project"><span class="tiny-dot"></span><div><strong>repository-demo</strong><small>One repository · two workspaces</small></div></div>
+    <div class="sidebar-bottom"><span class="local-badge">LOCAL DEMO</span><p>Real decisions.<br>Simulated upstream facts.</p><small>Orchestration / v0.1</small></div>
+  </aside>
+  <main id="workspace">
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> Orchestration</div><div class="connection"><span id="connection-dot" class="connection-dot"></span><span id="connection-label">Connecting</span><button id="reconnect" class="text-button" hidden>Reconnect</button></div></header>
+    <div class="page">
+      <div class="page-heading"><div><div class="eyebrow">IN-PROGRESS WORK, IN CONTEXT</div><h1>Orchestration workspace</h1><p>Follow a finding from evidence to a targeted alert.</p></div><div class="heading-meta"><span class="pill neutral">HTTP adapters · SQLite</span><small id="updated">Waiting for backend</small></div></div>
+      <div class="simulation-banner"><span class="simulation-tag">Simulation</span><p>Upstream facts and recipients are fabricated. Routing, HTTP handoffs, and durable audits are real.</p></div>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section class="metrics" aria-label="Durable record counts">
+        <article class="metric"><span>Routing decisions</span><strong id="count-decisions">—</strong><small>Immutable outcomes</small></article>
+        <article class="metric"><span>Queued alerts</span><strong id="count-queued">—</strong><small>Pending or in flight</small></article>
+        <article class="metric"><span>Consumer accepted</span><strong id="count-accepted">—</strong><small>Durable receipt recorded</small></article>
+        <article class="metric"><span>Needs attention</span><strong id="count-attention">—</strong><small>Retrying, failed, or blocked</small></article>
+      </section>
+      <section class="panel flow-panel" aria-label="Selected finding flow">
+        <div class="panel-heading"><div><span class="section-number">LIVE FLOW</span><h2>A decision you can trace</h2></div><span id="flow-caption" class="muted">Submit a finding to begin</span></div>
+        <div class="flow">
+          <article id="flow-input" class="flow-step"><span class="step-index">01</span><div><strong>Finding input</strong><small id="flow-input-label">Waiting for a candidate</small></div></article>
+          <article id="flow-routing" class="flow-step"><span class="step-index">02</span><div><strong>Routing decision</strong><small id="flow-routing-label">Evidence + policy</small></div></article>
+          <article id="flow-outbox" class="flow-step"><span class="step-index">03</span><div><strong>Alert outbox</strong><small id="flow-outbox-label">Affected recipients only</small></div></article>
+          <article id="flow-receipt" class="flow-step"><span class="step-index">04</span><div><strong>Consumer receipt</strong><small id="flow-receipt-label">Awaiting handoff</small></div></article>
+        </div>
+      </section>
+      <div class="workspace-grid">
+        <div class="primary-column">
+          <section class="panel candidate-panel">
+            <div class="panel-heading"><div><span class="section-number">01 / SUBMIT</span><h2>Candidate finding</h2></div><span class="pill neutral">Conflict Analysis input</span></div>
+            <label for="scenario">Scenario</label>
+            <select id="scenario"><option value="normal">Targeted alert</option><option value="below">Below the alert threshold</option><option value="missing">Missing admitted evidence</option><option value="revoked">Membership revoked after routing</option><option value="outage">Notification service outage</option></select>
+            <p id="scenario-description" class="field-help">Route a supported finding, then process its queued alert.</p>
+            <div class="finding-preview"><div class="preview-eyebrow"><span class="tiny-dot"></span> workspace-producer <span class="arrow-text">→</span> workspace-consumer</div><p id="finding-summary">Loading candidate metadata…</p><small>Metadata and evidence references only. No unfinished source.</small></div>
+            <div class="risk-heading"><label for="risk">Risk score</label><strong><span id="risk-value">75</span><span class="muted"> / 100</span></strong></div>
+            <input id="risk" type="range" min="0" max="100" value="75">
+            <div class="range-labels"><span>Lower impact</span><span>Higher impact</span></div>
+            <div class="button-row"><button id="submit-finding" class="button primary" disabled>Submit finding <span aria-hidden="true">↗</span></button><button id="repeat-finding" class="button secondary" disabled>Repeat last submission</button></div>
+            <details class="json-details"><summary>Inspect last input</summary><pre id="input-json">No submission in this browser session.</pre></details>
+          </section>
+          <section id="queue" class="panel queue-panel">
+            <div class="panel-heading"><div><span class="section-number">02 / HAND OFF</span><h2>Alert queue</h2></div><button id="process-worker" class="button primary compact" disabled>Process next alert</button></div>
+            <div class="queue-toolbar"><p class="field-help">One manual worker poll. Future retries wait until their scheduled time.</p><label class="sr-only" for="queue-filter">Filter delivery state</label><select id="queue-filter" aria-label="Filter delivery state"><option value="all">All states</option><option value="pending">Pending</option><option value="accepted">Accepted</option><option value="blocked">Blocked</option><option value="failed">Failed</option></select></div>
+            <div class="table-scroll"><table><thead><tr><th scope="col">Alert / recipient</th><th scope="col">State</th><th scope="col">Attempts</th><th scope="col">Next step</th></tr></thead><tbody id="queue-body"></tbody></table></div>
+            <div id="queue-empty" class="empty-state"><div class="empty-icon" aria-hidden="true">↗</div><strong>No alerts queued</strong><p>Eligible findings appear here after routing.<br>Below-threshold findings stay context-only.</p></div>
+            <div class="panel-footnote">Accepted means durable consumer receipt, not human acknowledgement. All alerts are loaded through paginated requests.</div>
+          </section>
+        </div>
+        <div class="secondary-column">
+          <section class="panel controls-panel">
+            <div class="panel-heading"><div><span class="section-number">SIMULATED UPSTREAMS</span><h2>Service controls</h2></div><span class="pill amber">Demo only</span></div>
+            <div class="control-row"><label for="threshold">Repository threshold</label><div class="threshold-field"><input id="threshold" type="number" min="0" max="100" value="70" inputmode="numeric"><span>/ 100</span></div></div>
+            <div class="control-row"><label for="membership">Recipient membership</label><select id="membership"><option value="member">Member</option><option value="revoked">Revoked</option><option value="unknown">Unknown</option></select></div>
+            <div class="control-row"><label for="evidence-service">Admitted reference</label><select id="evidence-service"><option value="available">Available</option><option value="missing">Missing</option></select></div>
+            <div class="control-row"><label for="notification-service">Notification service</label><select id="notification-service"><option value="online">Online</option><option value="offline">Offline</option></select></div>
+            <div class="button-row"><button id="apply-controls" class="button secondary" disabled>Apply controls</button><button id="restore-services" class="text-button" disabled>Restore services</button></div>
+            <p id="controls-description" class="field-help">Controls change local stubs only. The backend rechecks membership before handoff.</p>
+          </section>
+          <section class="panel decision-panel">
+            <div class="panel-heading"><div><span class="section-number">DECISION RECORD</span><h2>Why this outcome?</h2></div><span id="decision-status" class="pill neutral">No finding yet</span></div>
+            <p id="decision-explanation" class="decision-explanation">Submit a candidate to inspect the rule, supporting references, and policy used.</p>
+            <dl class="facts"><div><dt>Risk / threshold</dt><dd id="decision-score">—</dd></div><div><dt>Reason</dt><dd id="decision-reason">—</dd></div><div><dt>Rule</dt><dd id="decision-rule">—</dd></div><div><dt>Decision time</dt><dd id="decision-time">—</dd></div></dl>
+            <label for="decision-history" class="history-label">Recent decisions (latest 20)</label><select id="decision-history"><option value="">No decisions yet</option></select>
+          </section>
+        </div>
+      </div>
+      <section id="evidence" class="panel audit-panel">
+        <div class="panel-heading"><div><span class="section-number">03 / INSPECT</span><h2>Evidence &amp; delivery audit</h2></div><span class="muted">Preserved identifiers. Explicit reasons.</span></div>
+        <div class="audit-grid"><div><h3>Selected decision provenance</h3><p id="provenance-note" class="field-help">Claim references appear when an alert is created. The source authority is simulated Shared Context.</p><dl id="provenance" class="facts provenance-facts"></dl><details class="json-details"><summary>Inspect decision JSON</summary><pre id="decision-json">No decision selected.</pre></details></div>
+          <div><div class="audit-title"><h3>Selected alert attempts</h3><button id="retry-alert" class="button secondary compact" disabled>Retry delivery</button></div><p id="selected-alert-label" class="field-help">Select an alert in the queue to inspect its durable attempt history.</p><div id="attempt-list" class="attempt-list"></div><p id="consumer-count" class="audit-consumer">0 durable receipts in the local test consumer</p></div></div>
+      </section>
+      <footer><span><span class="tiny-dot"></span> Local browser demo · Orchestration v0.1</span><span>Admission authority and risk assessment are simulated upstream inputs.</span></footer>
+    </div>
+  </main>
+</body>
+</html>

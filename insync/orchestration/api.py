@@ -31,6 +31,7 @@ def create_app(core, store, authentication, *, mode="production", allow_test_ada
     if core.store is not store or getattr(store, "durable", False) is not True:
         raise ValueError("API requires the Orchestrator's durable store")
     app = FastAPI(title="InSync Orchestration", docs_url=None, redoc_url=None, openapi_url=None)
+    app.state.orchestration_mode = mode
 
     @app.middleware("http")
     async def request_boundary(request, call_next):

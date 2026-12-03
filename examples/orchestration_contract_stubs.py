@@ -16,6 +16,8 @@ from insync.orchestration.testing_delivery import SqliteTestNotificationInbox
 
 
 class ContractStubState:
+    test_only = True
+
     def __init__(self, directory, credentials):
         fixture = json.loads((Path(__file__).parent / "fixtures/upstream-context.json").read_text())
         self.claim = fixture["claims"][0]
@@ -24,6 +26,7 @@ class ContractStubState:
         self.membership_status = 200
         self.claim_status = 200
         self.policy_status = 200
+        self.notification_status = 200
         self.credentials = credentials
         self.calls = []  # Method + raw path only; never record Authorization.
         self.inbox = SqliteTestNotificationInbox(Path(directory) / "contract-stub-inbox.sqlite")
@@ -64,6 +67,9 @@ def contract_stubs(state):
                 return
             if self.headers.get("Authorization") != "Bearer " + state.credentials["notification"]:
                 self.write_json(403, {"detail": "Contract stub service credential denied"})
+                return
+            if state.notification_status != 200:
+                self.write_json(state.notification_status, {"detail": "Simulated Notification unavailable"})
                 return
             alert = Alert.from_dict(decode_object(self.rfile.read(int(self.headers["Content-Length"]))))
             self.write_json(200, to_dict(state.inbox.accept(alert)))
