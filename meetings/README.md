@@ -43,53 +43,53 @@ Required cadence:
 | W8 | 2026-10-19 → 2026-10-25 | [10-22](./2026-10-22-team.md) | — (not due until 2026-10-28) | Workbook 2 prep and chapter split |
 | W9 | 2026-10-26 → 2026-11-01 | [10-28](./2026-10-28-team.md) | ⚠️ none — team confirmed there was no advisor meeting between 10-14 and 11-06 | Workbook polished 10-28, submitted 10-29, presented 10-30 |
 | W10 | 2026-11-02 → 2026-11-08 | [11-05](./2026-11-05-team.md) · [11-06 before](./2026-11-06-team.md) · [11-06 after](./2026-11-06-team-2.md) | [11-06](./2026-11-06-advisor.md) | Benefit-metric approach presented; workflow-orchestrated architecture; mock-up due 2026-11-30. The 10:19 and 12:01 team meetings were Google Meet; the advisor meeting was Zoom. Anurag Bodapally missed only the meeting after the advisor |
-| W11 | 2026-11-09 → 2026-11-15 | [11-09](./2026-11-09-team.md) | — (Friday 2026-11-13, likely online, planned on 11-06; not yet held as of 2026-11-11) | Agent directory adopted as the shared starting point for agent work |
+| W11 | 2026-11-09 → 2026-11-15 | [11-09](./2026-11-09-team.md) · [11-13](./2026-11-13-team.md) | — (the 11-13 meeting was team-only on Google Meet, not the advisor meeting planned on 11-06) | Agent directory reviewed again; verification-agent architecture deep dive; architecture for the other agents noted. 11-13 was 60 minutes |
+| W12 | 2026-11-16 → 2026-11-22 | [11-19](./2026-11-19-team.md) | ⚠️ none — due about 2026-11-20 after the 11-06 advisor meeting; next advisor meeting was 12-04 | Deliverable confirmed; demo lab run set up only on Campus Marketplace; dry test of locally hosted models on a scripted contract-divergence scenario |
+| W13 | 2026-11-23 → 2026-11-29 | [11-23](./2026-11-23-team.md) | — (still outstanding from 11-06; held 2026-12-04) | Worked on the other conflict classes. Google Meet, 60 minutes |
+| W14 | 2026-11-30 → 2026-12-06 | [12-03](./2026-12-03-team.md) | [12-04](./2026-12-04-advisor.md) | 12-03 discussed presenting the prototype. Advisor meeting on Zoom, 14:00–14:45 PT |
 
 Legend: `—` = not due this week · `⚠️` = missed, with reason in Notes
 
 ## Open Action Items (rolling)
 
-Still open after the 2026-11-09 meeting. September items with no new evidence are unchanged.
+Still open after the 2026-12-04 meeting.
 
 | ID | Action | Owner | Due | Status | Opened in |
 |---|---|---|---|---|---|
-| AI-20261106-12 | Discuss event-driven versus workflow-orchestrated control with Anurag Bodapally and recommend one | Shubham Baid | 2026-11-09 | Open — not described as settled at [11-09](./2026-11-09-team.md) | [11-06 after](./2026-11-06-team-2.md) |
-| AI-20261106-11 | Review the agent documentation and record ambiguities in `open_questions.md` | Dhruv Verma, Siddarth Vuppunahalli | 2026-11-09 | Open — not confirmed done | [11-06 after](./2026-11-06-team-2.md) |
-| AI-20261106-10 | Push the agent-documentation branch to main | Shubham Baid | before 2026-11-09 | Open — not confirmed done | [11-06 after](./2026-11-06-team-2.md) |
-| AI-20261106-09 | Schedule the next advisor meeting once there is progress | All | 2026-11-13 | Open — Friday 2026-11-13, likely online, not yet held as of 2026-11-11 | [11-06 advisor](./2026-11-06-advisor.md) |
-| AI-20261106-08 | Define the 295A prototype scope: what must be finished by 2026-11-30 | All | 2026-11-30 | Open | [11-06 advisor](./2026-11-06-advisor.md) |
+| AI-20261106-11 | Review the agent documentation and record ambiguities in `open_questions.md` | Dhruv Verma, Siddarth Vuppunahalli | 2026-11-09 | In progress — `agent/` reviewed at [11-13](./2026-11-13-team.md) | [11-06 after](./2026-11-06-team-2.md) |
+| AI-20261106-08 | Define the 295A prototype scope: what must be finished by 2026-11-30 | All | 2026-11-30 | In progress — deliverable confirmed at [11-19](./2026-11-19-team.md) while building the demo | [11-06 advisor](./2026-11-06-advisor.md) |
 | AI-20261106-07 | Compare LangSmith and LangFuse for traceability and token spend | Siddarth Vuppunahalli | not set | Open | [11-06 advisor](./2026-11-06-advisor.md) |
 | AI-20261106-06 | Put future meetings on the calendar with Zoom links, and invite Bertin Cordova Diba | Siddarth Vuppunahalli | not set | Open | [11-06 advisor](./2026-11-06-advisor.md) |
 | AI-20261106-05 | Compare free third-party options for compacting a repository into a graph, and document the choice | Shubham Baid | not set | Open | [11-06 advisor](./2026-11-06-advisor.md) |
 | AI-20261106-04 | Build a pictographic mock-up of system flow, agents, and data movement | Dhruv Verma | next advisor meeting | Open | [11-06 advisor](./2026-11-06-advisor.md) |
 | AI-20261106-02 | Identify third-party workspace-compaction services that produce a repository graph or summary | Dhruv Verma | not set | Open — overlaps AI-20261106-05 | [11-06 before](./2026-11-06-team.md) |
-| AI-20261106-01 | Build the Hugging Face model-selection table; identification and verification share one row | Dhruv Verma | not set | In progress — draft shortlist table presented 2026-11-06; the write-up under it was not | [11-06 before](./2026-11-06-team.md) |
+| AI-20261106-01 | Build the Hugging Face model-selection table; identification and verification share one row | Dhruv Verma | not set | In progress — draft shortlist table presented 2026-11-06; locally hosted models dry-tested on 2026-11-19 | [11-06 before](./2026-11-06-team.md) |
 | AI-20261105-08 | Generate the agile contribution board and the Gantt chart from the meeting logs | Dhruv Verma | after AI-20261105-01 | Open | [11-05](./2026-11-05-team.md) |
 | AI-20261105-07 | Write up system-level architecture decisions, focused on data processing | Anurag Bodapally | not set | Open | [11-05](./2026-11-05-team.md) |
-| AI-20261105-05 | Deep-dive the verification agent and build a first hybrid prototype | Shubham Baid | not set | In progress | [11-05](./2026-11-05-team.md) |
-| AI-20261105-04 | Share the 2026-11-05 night notes with Anurag Bodapally | Dhruv Verma | 2026-11-06 | Open — the follow-up was not logged, so there are no notes to share | [11-05](./2026-11-05-team.md) |
+| AI-20261105-05 | Deep-dive the verification agent and build a first hybrid prototype | Shubham Baid | not set | In progress — verification-agent architecture deep-dived at [11-13](./2026-11-13-team.md) | [11-05](./2026-11-05-team.md) |
+| AI-20261105-04 | Share the 2026-11-05 night notes with Anurag Bodapally | Dhruv Verma | 2026-11-06 | Open | [11-05](./2026-11-05-team.md) |
 | AI-20261105-03 | Record and transcribe the models follow-up | Dhruv Verma, Shubham Baid, Siddarth Vuppunahalli | 2026-11-05 night | Open — not logged as its own meeting; Anurag Bodapally was not attending | [11-05](./2026-11-05-team.md) |
-| AI-20261105-01 | Update the meeting notes in the repo, including dates and cadence | Dhruv Verma | 2026-11-05 | Open — written; not committed | [11-05](./2026-11-05-team.md) |
+| AI-20261105-01 | Update the meeting notes in the repo, including dates and cadence | Dhruv Verma | 2026-11-05 | Open | [11-05](./2026-11-05-team.md) |
 | AI-20261014-03 | Write the justification for the architecture choices | Anurag Bodapally | not set | In progress — presented at the 2026-11-06 advisor meeting; write-up is AI-20261105-07 | [10-14](./2026-10-14-advisor.md) |
 | AI-20261013-08 | Research and explore the classification approach discussed on 2026-10-13 | Siddarth Vuppunahalli | not set | Open | [10-13](./2026-10-13-team.md) |
 | AI-20261013-07 | Share the generated 2026-10-13 meeting notes | Siddarth Vuppunahalli | not set | Open | [10-13](./2026-10-13-team.md) |
-| AI-20261013-05 | Share the shared-memory research-baseline project (likely DVOS and Data Vault 2.0) | Shubham Baid | not set | Open — the specific project is not recalled | [10-13](./2026-10-13-team.md) |
-| AI-20261013-04 | Pitch conflict-analyzer learning functionality to Bertin Cordova Diba | All | 2026-10-14 | Open — not recorded at 10-14 or 11-06 | [10-13](./2026-10-13-team.md) |
+| AI-20261013-05 | Share the shared-memory research-baseline project (likely DVOS and Data Vault 2.0) | Shubham Baid | not set | Open | [10-13](./2026-10-13-team.md) |
+| AI-20261013-04 | Pitch conflict-analyzer learning functionality to Bertin Cordova Diba | All | 2026-10-14 | Open | [10-13](./2026-10-13-team.md) |
 | AI-20261013-03 | Select the queuing service for the integration pipeline | All | not set | Open | [10-13](./2026-10-13-team.md) |
 | AI-20261013-02 | Define conflict scoring and the risk criteria | All | not set | Open | [10-13](./2026-10-13-team.md) |
-| AI-20261013-01 | Bring Chapter 5 discussion points to the advisor meeting | All | 2026-10-14 | Open — 10-14 discussed architecture and did not record a Chapter 5 change list | [10-13](./2026-10-13-team.md) |
-| AI-20260930-01 | Deep-dive the architecture and finalize each component | All — by component (D-20260930-05) | 2026-10-14 | In progress — single-agent deep dive started by 11-06 | [09-30 advisor](./2026-09-30-advisor.md) |
-| AI-20260930-03 | Prototype Git observation and define the developer-agent interface | Anurag Bodapally | 2026-10-09 | Open — no new evidence | [09-30 team](./2026-09-30-team.md) |
-| AI-20260930-04 | Define the API, evidence, verification and database contracts | Dhruv Verma | 2026-10-09 | Open — no new evidence | [09-30 team](./2026-09-30-team.md) |
-| AI-20260930-05 | Convert the conflict taxonomy into positive and negative test scenarios | Shubham Baid | 2026-10-09 | Open — no new evidence | [09-30 team](./2026-09-30-team.md) |
-| AI-20260930-06 | Select the first notification interface and replay scenario | Siddarth Vuppunahalli | 2026-10-09 | Open — no new evidence | [09-30 team](./2026-09-30-team.md) |
-| AI-20260916-01 | Finalize model-selection criteria and pick the top 5 models | Dhruv Verma (assigned 2026-10-14; originally All) | before next advisor meeting | In progress — only the draft shortlist table was presented 2026-11-06; top five not final | [09-16](./2026-09-16-advisor.md) |
-| AI-20260916-02 | Refine the initial idea into a finalized architecture | All | before next advisor meeting | In progress — workflow orchestration chosen (D-20261106-10); scope still open | [09-16](./2026-09-16-advisor.md) |
-| AI-20260916-03 | Work out the multi-part agent implementation | Anurag Bodapally, Dhruv Verma, Siddarth Vuppunahalli | before next advisor meeting | In progress | [09-16](./2026-09-16-advisor.md) |
-| AI-20260916-06 | Reverse engineer a situation per conflict category and create a demo | All | before next advisor meeting | Open — no new evidence | [09-16](./2026-09-16-advisor.md) |
-| — | Fork Campus Marketplace and freeze a `lab-baseline` SHA | Dhruv Verma | before next advisor meeting | Open — no new evidence | [09-15](./2026-09-15-team.md) |
-| AI-20260906-08 | Write the novelty-versus-prior-work comparison | Anurag Bodapally, Dhruv Verma | carried forward | Open — no new evidence | [09-06](./2026-09-06-team.md) |
-| AI-20260906-09 | Assign owners for topics 7 and 8 | All | carried forward | Open — no new evidence | [09-06](./2026-09-06-team.md) |
+| AI-20261013-01 | Bring Chapter 5 discussion points to the advisor meeting | All | 2026-10-14 | Open | [10-13](./2026-10-13-team.md) |
+| AI-20260930-01 | Deep-dive the architecture and finalize each component | All — by component (D-20260930-05) | 2026-10-14 | In progress — verification-agent deep dive and notes on the other agents at [11-13](./2026-11-13-team.md) | [09-30 advisor](./2026-09-30-advisor.md) |
+| AI-20260930-03 | Prototype Git observation and define the developer-agent interface | Anurag Bodapally | 2026-10-09 | Open | [09-30 team](./2026-09-30-team.md) |
+| AI-20260930-04 | Define the API, evidence, verification and database contracts | Dhruv Verma | 2026-10-09 | Open | [09-30 team](./2026-09-30-team.md) |
+| AI-20260930-05 | Convert the conflict taxonomy into positive and negative test scenarios | Shubham Baid | 2026-10-09 | In progress — other conflict classes worked on at [11-23](./2026-11-23-team.md) | [09-30 team](./2026-09-30-team.md) |
+| AI-20260930-06 | Select the first notification interface and replay scenario | Siddarth Vuppunahalli | 2026-10-09 | Open | [09-30 team](./2026-09-30-team.md) |
+| AI-20260916-01 | Finalize model-selection criteria and pick the top 5 models | Dhruv Verma (assigned 2026-10-14; originally All) | before next advisor meeting | In progress — draft shortlist presented 2026-11-06; locally hosted models dry-tested 2026-11-19 | [09-16](./2026-09-16-advisor.md) |
+| AI-20260916-02 | Refine the initial idea into a finalized architecture | All | before next advisor meeting | In progress — verification-agent deep dive and notes on the other agents at [11-13](./2026-11-13-team.md) | [09-16](./2026-09-16-advisor.md) |
+| AI-20260916-03 | Work out the multi-part agent implementation | Anurag Bodapally, Dhruv Verma, Siddarth Vuppunahalli | before next advisor meeting | In progress — verification-agent deep dive and notes on the other agents at [11-13](./2026-11-13-team.md) | [09-16](./2026-09-16-advisor.md) |
+| AI-20260916-06 | Reverse engineer a situation per conflict category and create a demo | All | before next advisor meeting | In progress — contract-divergence dry test at [11-19](./2026-11-19-team.md); other conflict classes at [11-23](./2026-11-23-team.md) | [09-16](./2026-09-16-advisor.md) |
+| — | Fork Campus Marketplace and freeze a `lab-baseline` SHA | Dhruv Verma | before next advisor meeting | In progress — demo lab run set up only on Campus Marketplace (D-20261119-01) | [09-15](./2026-09-15-team.md) |
+| AI-20260906-08 | Write the novelty-versus-prior-work comparison | Anurag Bodapally, Dhruv Verma | carried forward | Open | [09-06](./2026-09-06-team.md) |
+| AI-20260906-09 | Assign owners for topics 7 and 8 | All | carried forward | Open | [09-06](./2026-09-06-team.md) |
 
 Closed in this correction: AI-20261013-06 (overtaken; the advisor meeting was the next day, 2026-10-14),
 AI-20261014-01 and AI-20261014-08 (restated as AI-20261105-02, then done — the approach was presented on 2026-11-06),
@@ -97,7 +97,10 @@ AI-20261105-09 (same presentation; no request to expand the metric is recorded),
 AI-20261014-04 (restated as AI-20261105-05), AI-20261014-05 (restated as AI-20261105-06, then continued as AI-20261106-07),
 AI-20261014-06 and AI-20261014-07 (restated as AI-20261105-08), AI-20261014-02 (done — six-architecture evaluation discussed 2026-11-06),
 AI-20261022-01 and AI-20261022-02 (Workbook 2 submitted 2026-10-29, presented 2026-10-30),
-AI-20261106-13 (Anurag Bodapally attended 2026-11-09). The separate-course reflection memo was left out.
+AI-20261106-13 (Anurag Bodapally attended 2026-11-09),
+AI-20261106-09 (advisor meeting held 2026-12-04, Zoom, 14:00–14:45 PT),
+AI-20261106-10 (agent-documentation branch, including the architecture diagrams, is on main).
+Deferred to testing in CMPE 295B: AI-20261106-12 (event-driven versus workflow-orchestrated control). The separate-course reflection memo was left out.
 September closes remain in the September notes.
 
 ## Related-Work Reading List
@@ -190,3 +193,5 @@ Findings go in the [shared working doc](https://docs.google.com/document/d/1TOyb
 | D-20261106-12 | Adopt Shubham Baid's agent-documentation structure and branch setup | 2026-11-06 | [11-06 after](./2026-11-06-team-2.md) |
 | D-20261106-13 | Use a third-party service to build the repository graph of entities, classes, and methods | 2026-11-06 | [11-06 after](./2026-11-06-team-2.md) |
 | D-20261109-01 | The agent directory is the common starting point for the agent work framework | 2026-11-09 | [11-09](./2026-11-09-team.md) |
+| D-20261119-01 | The demo lab run is set up only on Campus Marketplace | 2026-11-19 | [11-19](./2026-11-19-team.md) |
+| D-20261119-02 | The dry test runs models hosted locally on a scripted contract-divergence scenario | 2026-11-19 | [11-19](./2026-11-19-team.md) |
